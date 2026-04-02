@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>KosanKita | Hunian Nyaman & Modern</title>
+    <!-- Font Awesome 6 (gratis) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <!-- Google Fonts: Poppins & Inter -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* --------------------------------------------- */
+      /* RESET & VARIABLES (CSS MODERN)               */
+      /* --------------------------------------------- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: #f9fafc;
+        color: #1e2a3e;
+        scroll-behavior: smooth;
+      }
+
+      :root {
+        --primary: #3b82f6;
+        --primary-dark: #2563eb;
+        --secondary: #f59e0b;
+        --accent: #10b981;
+        --dark: #0f172a;
+        --gray-bg: #f1f5f9;
+        --card-white: #ffffff;
+        --shadow-sm:
+          0 10px 25px -5px rgba(0, 0, 0, 0.05),
+          0 8px 10px -6px rgba(0, 0, 0, 0.02);
+        --shadow-md: 0 20px 25px -12px rgba(0, 0, 0, 0.1);
+        --radius: 1.5rem;
+        --radius-card: 1.2rem;
+      }
+
+      /* container umum */
+      .container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* ========= NAVBAR ========= */
+      nav {
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(8px);
+        box-shadow:
+          0 1px 2px rgba(0, 0, 0, 0.03),
+          0 8px 20px -6px rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        width: 100%;
+      }
+
+      .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 1.5rem;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 1.7rem;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+      }
+      .logo i {
+        background: none;
+        background-clip: unset;
+        -webkit-background-clip: unset;
+        color: #3b82f6;
+        font-size: 1.8rem;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        font-weight: 600;
+        color: #334155;
+        transition: 0.2s;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--primary);
+      }
+
+      .btn-contact {
+        background: var(--primary);
+        padding: 0.5rem 1.2rem;
+        border-radius: 40px;
+        color: white !important;
+        font-weight: 5;
+      }
+      .btn-contact:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+      }
+
+      /* hamburger (mobile) */
+      .hamburger {
+        display: none;
+        font-size: 1.8rem;
+        cursor: pointer;
+        color: #1e293b;
+      }
+
+      /* HERO SECTION */
+      .hero {
+        background: linear-gradient(135deg, #eef2ff 0%, #ffffff 100%);
+        padding: 3rem 0 4rem;
+      }
+      .hero-grid {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 2rem;
+      }
+      .hero-text {
+        flex: 1.2;
+      }
+      .hero-text h1 {
+        font-size: 2.8rem;
+        font-weight: 800;
+        font-family: "Poppins", sans-serif;
+        line-height: 1.2;
+        background: linear-gradient(to right, #0f172a, #3b82f6);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+      }
+      .hero-text p {
+        font-size: 1.1rem;
+        margin: 1.2rem 0;
+        color: #475569;
+      }
+      .hero-illustration {
+        flex: 1;
+      }
+
+      .hero-illustration img {
+        border-radius: 20px;
+      }
+      .badge {
+        display: inline-block;
+        background: #dbeafe;
+        padding: 0.3rem 1rem;
+        border-radius: 40px;
+        color: var(--primary-dark);
+        font-weight: 600;
+        font-size: 0.8rem;
+      }
+
+      /* card kos */
+      .section-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin: 2rem 0 1rem;
+        position: relative;
+        display: inline-block;
+      }
+      .section-title:after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 60px;
+        height: 4px;
+        background: var(--secondary);
+        border-radius: 4px;
+      }
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 2rem;
+        margin: 2rem 0 3rem;
+      }
+      .kos-card {
+        background: var(--card-white);
+        border-radius: var(--radius-card);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+      .kos-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-md);
+      }
+      .card-img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        background-color: #cbd5e1;
+        transition: 0.4s;
+      }
+      .card-content {
+        padding: 1.2rem;
+      }
+      .card-title {
+        font-size: 1.35rem;
+        font-weight: 700;
+        display: flex;
+        justify-content: space-between;
+      }
+      .price {
+        color: var(--primary);
+        font-weight: 800;
+        font-size: 1.3rem;
+      }
+      .price span {
+        font-size: 0.9rem;
+        font-weight: 400;
+        color: #475569;
+      }
+      .facility {
+        display: flex;
+        gap: 1rem;
+        margin: 0.8rem 0;
+        color: #475569;
+        font-size: 0.85rem;
+      }
+      .facility i {
+        color: var(--secondary);
+        width: 18px;
+      }
+      .btn-detail {
+        margin-top: 1rem;
+        background: #f1f5f9;
+        border: none;
+        padding: 0.6rem;
+        width: 100%;
+        border-radius: 40px;
+        font-weight: 600;
+        color: #1e293b;
+        transition: 0.2s;
+        cursor: pointer;
+      }
+      .btn-detail:hover {
+        background: var(--primary);
+        color: white;
+      }
+
+      /* footer */
+      footer {
+        background: #0f172a;
+        color: #cbd5e1;
+        padding: 2rem 0;
+        margin-top: 3rem;
+        text-align: center;
+      }
+
+      /* responsive */
+      @media (max-width: 768px) {
+        .container iframe {
+          width: 200px;
+          height: 150px;
+        }
+
+        .hero-illustration img {
+          width: 360px;
+          height: 300;
+          display: flex;
+          text-align: center;
+        }
+
+        .nav-links {
+          position: fixed;
+          top: 70px;
+          left: -100%;
+          flex-direction: column;
+          background: white;
+          width: 75%;
+          height: 100vh;
+          padding: 2rem 1.5rem;
+          gap: 1.8rem;
+          box-shadow: 2px 0 20px rgba(0, 0, 0, 0.1);
+          transition: 0.3s ease;
+          z-index: 99;
+          align-items: flex-start;
+        }
+        .nav-links.active {
+          left: 0;
+        }
+        .hamburger {
+          display: block;
+        }
+        .hero-text h1 {
+          font-size: 2rem;
+        }
+        .container {
+          padding: 0 20px;
+        }
+        .card-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (min-width: 769px) and (max-width: 1024px) {
+        .card-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      /* ilustrasi tambahan */
+      .ilustration-bg {
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100"><path fill="%233b82f610" d="M0 50 L200 20 L200 100 L0 100 Z"/></svg>')
+          repeat-x bottom;
+      }
+      .contact-banner {
+        background: linear-gradient(110deg, #2563eb 0%, #1e40af 100%);
+        border-radius: 2rem;
+        padding: 2rem;
+        color: white;
+        margin: 2rem 0;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .contact-banner h3 {
+        font-size: 1.5rem;
+      }
+      .contact-banner button {
+        background: white;
+        border: none;
+        padding: 0.7rem 2rem;
+        border-radius: 60px;
+        font-weight: bold;
+        color: #2563eb;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav-container">
+        <div class="logo">
+          <i class="fas fa-home"></i>
+          <span>KosanKita</span>
+        </div>
+        <div class="nav-links" id="navLinks">
+          <a href="#" class="active">Beranda</a>
+          <a href="#kamar">Kamar Kos</a>
+          <a href="#fasilitas">Fasilitas</a>
+          <a target="_blank" href="https://wa.me/0895377380774">Hubungi WA</a>
+        </div>
+        <div class="hamburger" id="hamburger">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-text">
+            <span class="badge"><i class="fas fa-key"></i> Kos Prioritas</span>
+            <h1>Hunian Strategis, Harga Bersahabat</h1>
+            <p>
+              Kamar nyaman, akses strategis, fasilitas lengkap. Cocok untuk
+              pelajar & pekerja. Dapatkan diskon spesial untuk pendaftaran
+              pertama!
+            </p>
+            <div style="display: flex; gap: 1rem; margin-top: 1rem">
+              <button
+                class="btn-contact"
+                style="background: #f59e0b; border: none"
+                id="exploreBtn"
+              >
+                Lihat kamar
+              </button>
+            </div>
+          </div>
+          <div class="hero-illustration">
+            <img
+              src="https://images.unsplash.com/photo-1596276020587-8044fe049813?q=80&w=639&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              alt=""
+            />
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <h2 class="section-title" id="kamar">Pilihan Kamar</h2>
+        <div class="card-grid" id="cardContainer"></div>
+
+        <!-- banner ilustrasi + harga -->
+        <div class="contact-banner">
+          <div>
+            <h3><i class="fas fa-tag"></i> Promo Spesial Bulan Ini!</h3>
+            <p>
+              Dapatkan potongan 10% untuk 10 pendaftar pertama + gratis biaya
+              listrik 2 bulan
+            </p>
+          </div>
+          <button id="bannerBtn">Dapatkan Penawaran</button>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 0.5rem" id="fasilitas">
+          📋 Fasilitas
+        </h2>
+        <div
+          style="
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: space-between;
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+          "
+        >
+          <div>
+            <i
+              class="fas fa-wifi"
+              style="color: #3b82f6; font-size: 1.8rem"
+            ></i>
+            <p>WiFi 100 Mbps</p>
+          </div>
+          <div>
+            <i
+              class="fas fa-water"
+              style="color: #3b82f6; font-size: 1.8rem"
+            ></i>
+            <p>Air bersih 24 jam</p>
+          </div>
+          <div>
+            <i
+              class="fas fa-shield-alt"
+              style="color: #3b82f6; font-size: 1.8rem"
+            ></i>
+            <p>CCTV & Keamanan</p>
+          </div>
+          <div>
+            <i class="fas fa-bed" style="color: #3b82f6; font-size: 1.8rem"></i>
+            <p>Kasur premium</p>
+          </div>
+          <div>
+            <i
+              class="fas fa-parking"
+              style="color: #3b82f6; font-size: 1.8rem"
+            ></i>
+            <p>Area parkir luas</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.666347494426!2d106.82458402402452!3d-6.175403010511378!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f5d2e764b12d%3A0x3d2ad6e1e0e9bcc8!2sNational%20Monument!5e0!3m2!1sen!2sid!4v1775109680579!5m2!1sen!2sid"
+          width="500"
+          height="350"
+          style="border: 0"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+        <br />
+        <p style="margin-top: 0.5rem">
+          &copy; 2026 KosanKita • Jl. Kenangan Indah No.88 • Telp: 0895377380774
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Data kos dengan gambar ilustrasi (unsplash random style via placeholder gambar modern)
+      // Menggunakan gambar placeholder menarik dari picsum / cloudimage, tapi agar offline friendly tetap modern.
+      const kosData = [
+        {
+          id: 1,
+          nama: "Kamar Kenanga Putri",
+          harga: "3.5",
+          per: "bulan",
+          fasilitas: ["Kamar AC", "Dapur umum", "Lemari", "Kasur springbed"],
+          gambar:
+            "https://images.unsplash.com/photo-1615874959474-d609969a20ed?q=80&w=1480&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+          alt: "Kamar kos modern",
+        },
+        {
+          id: 2,
+          nama: "Kamar Majapahit Residence",
+          harga: "2.8",
+          per: "bulan",
+          fasilitas: ["Kamar mandi dalam", "TV LED", "WiFi 6", "AC inverter"],
+          gambar:
+            "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=580&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+          alt: "Kamar kos nyaman",
+        },
+        {
+          id: 3,
+          nama: "Kamar Green House",
+          harga: "950.000",
+          per: "bulan",
+          fasilitas: [
+            "Area hijau",
+            "Teras luas",
+            "Lemari besar",
+            "Meja belajar",
+          ],
+          gambar:
+            "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+          alt: "Kamar natural",
+        },
+        {
+          id: 4,
+          nama: "Kamar  Eksklusif",
+          harga: "2.5",
+          per: "bulan",
+          fasilitas: ["Dapur pribadi", "Balkon", "Smart TV", "Kulkas"],
+          gambar:
+            "https://images.unsplash.com/photo-1566665797739-1674de7a421a?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+          alt: "Studio mewah",
+        },
+        {
+          id: 5,
+          nama: "Kamar Gajah Mada",
+          harga: "1.6",
+          per: "bulan",
+          fasilitas: [
+            "Kamar mandi luar",
+            "Parkir motor",
+            "Laundry",
+            "Dispenser",
+          ],
+          gambar:
+            "https://images.unsplash.com/photo-1566665797739-1674de7a421a?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+          alt: "Kosan strategis",
+        },
+        {
+          id: 6,
+          nama: "Kamar Sekar Ayu",
+          harga: "1.3",
+          per: "bulan",
+          fasilitas: [
+            "Listrik termasuk",
+            "Water heater",
+            "Taman kecil",
+            "Lemari pakaian",
+          ],
+          gambar:
+            "https://images.unsplash.com/photo-1531835551805-16d864c8d311?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+          alt: "Kosan asri",
+        },
+      ];
+
+      // fungsi render kartu kos dengan gambar & harga
+      function renderKos() {
+        const container = document.getElementById("cardContainer");
+        if (!container) return;
+        container.innerHTML = "";
+        kosData.forEach((kos) => {
+          const card = document.createElement("div");
+          card.className = "kos-card";
+          // format harga ke rupiah
+          const formattedPrice = new Intl.NumberFormat("id-ID").format(
+            kos.harga,
+          );
+          // fasilitas ringkasan 3 items
+          const facilityShort = kos.fasilitas.slice(0, 3).join(" • ");
+          card.innerHTML = `
+                <img class="card-img" src="${kos.gambar}" alt="${kos.alt}" loading="lazy" onerror="this.src='https://placehold.co/600x400/e2e8f0/475569?text=Kosan+Modern'">
+                <div class="card-content">
+                    <div class="card-title">
+                        <span>${kos.nama}</span>
+                        <span class="price">Rp${formattedPrice}<span>/${kos.per}</span></span>
+                    </div>
+                    <div class="facility">
+                        <i class="fas fa-check-circle"></i> <span>${facilityShort}</span>
+                    </div>
+                    <button class="btn-detail" data-id="${kos.id}">Detail & Pemesanan <i class="fas fa-arrow-right"></i></button>
+                </div>
+            `;
+          container.appendChild(card);
+        });
+
+        // tambahkan event listener ke semua tombol detail
+        document.querySelectorAll(".btn-detail").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            const id = parseInt(btn.getAttribute("data-id"));
+            const selectedKos = kosData.find((k) => k.id === id);
+            if (selectedKos) {
+              alert(
+                `✨ ${selectedKos.nama}\n💰 Harga: Rp ${new Intl.NumberFormat("id-ID").format(selectedKos.harga)}/${selectedKos.per}\n✅ Fasilitas: ${selectedKos.fasilitas.join(", ")}\n📞 Hubungi: 0895377380774 untuk booking.`,
+              );
+            }
+          });
+        });
+      }
+
+      // Hamburger menu toggle
+      function initMobileMenu() {
+        const hamburger = document.getElementById("hamburger");
+        const navLinks = document.getElementById("navLinks");
+        if (hamburger && navLinks) {
+          hamburger.addEventListener("click", (e) => {
+            e.stopPropagation();
+            navLinks.classList.toggle("active");
+            // ubah icon hamburger
+            const icon = hamburger.querySelector("i");
+            if (navLinks.classList.contains("active")) {
+              icon.classList.remove("fa-bars");
+              icon.classList.add("fa-times");
+            } else {
+              icon.classList.remove("fa-times");
+              icon.classList.add("fa-bars");
+            }
+          });
+          // klik di luar close (untuk mobile)
+          document.addEventListener("click", function (event) {
+            if (
+              !navLinks.contains(event.target) &&
+              !hamburger.contains(event.target) &&
+              navLinks.classList.contains("active")
+            ) {
+              navLinks.classList.remove("active");
+              const icon = hamburger.querySelector("i");
+              icon.classList.remove("fa-times");
+              icon.classList.add("fa-bars");
+            }
+          });
+        }
+      }
+
+      // smooth scroll
+      function setupSmoothScroll() {
+        const links = document.querySelectorAll('a[href^="#"]');
+        links.forEach((link) => {
+          link.addEventListener("click", function (e) {
+            const targetId = this.getAttribute("href");
+            if (
+              targetId !== "#" &&
+              targetId !== "" &&
+              targetId !== "#kamar" &&
+              targetId !== "#fasilitas"
+            ) {
+              const targetElement = document.querySelector(targetId);
+              if (targetElement) {
+                e.preventDefault();
+                targetElement.scrollIntoView({
+                  behavior: "smooth",
+                  block: "start",
+                });
+                // jika mobile menu terbuka, tutup
+                const navDiv = document.getElementById("navLinks");
+                if (navDiv && navDiv.classList.contains("active")) {
+                  navDiv.classList.remove("active");
+                  const hamburgerIcon = document.querySelector("#hamburger i");
+                  if (hamburgerIcon) {
+                    hamburgerIcon.classList.remove("fa-times");
+                    hamburgerIcon.classList.add("fa-bars");
+                  }
+                }
+              }
+            } else if (targetId === "#kamar") {
+              e.preventDefault();
+              const kamarSection = document.getElementById("kamar");
+              if (kamarSection)
+                kamarSection.scrollIntoView({ behavior: "smooth" });
+            } else if (targetId === "#fasilitas") {
+              e.preventDefault();
+              const fasSection = document.getElementById("fasilitas");
+              if (fasSection) fasSection.scrollIntoView({ behavior: "smooth" });
+            }
+          });
+        });
+      }
+
+      // tombol explore dan banner
+      function additionalInteractions() {
+        const exploreBtn = document.getElementById("exploreBtn");
+        if (exploreBtn) {
+          exploreBtn.addEventListener("click", () => {
+            const kamarSection = document.getElementById("kamar");
+            if (kamarSection)
+              kamarSection.scrollIntoView({ behavior: "smooth" });
+          });
+        }
+        const bannerBtn = document.getElementById("bannerBtn");
+        if (bannerBtn) {
+          bannerBtn.addEventListener("click", () => {
+            alert(
+              "🎉 Promo spesial! Dapatkan diskon 10% + gratis listrik 2 bulan. Segera hubungi: 0895377380774 atau datang langsung ke kantor kosan.",
+            );
+          });
+        }
+        const contactNav = document.getElementById("contactNavBtn");
+        if (contactNav) {
+          contactNav.addEventListener("click", (e) => {
+            e.preventDefault();
+            alert(
+              "📞 Hubungi kami: +62 812-3456-7890 (WhatsApp) atau email: kosan@kosankita.id. Tim kami siap membantu 24/7.",
+            );
+          });
+        }
+      }
+
+      // simpan state active pada navbar
+      function setActiveNav() {
+        const navItems = document.querySelectorAll(".nav-links a");
+        const sections = ["#kamar", "#fasilitas"];
+        window.addEventListener("scroll", () => {
+          let current = "";
+          const scrollPos = window.scrollY + 100;
+          const kamarEl = document.getElementById("kamar");
+          const fasEl = document.getElementById("fasilitas");
+          if (kamarEl && scrollPos >= kamarEl.offsetTop) current = "#kamar";
+          if (fasEl && scrollPos >= fasEl.offsetTop) current = "#fasilitas";
+          if (window.scrollY < 100) current = "";
+          navItems.forEach((link) => {
+            link.classList.remove("active");
+            if (link.getAttribute("href") === current)
+              link.classList.add("active");
+            if (current === "" && link.getAttribute("href") === "#")
+              link.classList.add("active");
+          });
+        });
+      }
+
+      // fallback gambar jika gagal load
+      function imageFallback() {
+        const images = document.querySelectorAll(".card-img");
+        images.forEach((img) => {
+          img.addEventListener("error", function () {
+            this.src =
+              "https://placehold.co/600x400/e2e8f0/3b82f6?text=Kosan+Kita+Image";
+          });
+        });
+      }
+
+      // eksekusi setelah DOM siap
+      document.addEventListener("DOMContentLoaded", () => {
+        renderKos();
+        initMobileMenu();
+        setupSmoothScroll();
+        additionalInteractions();
+        setActiveNav();
+        imageFallback();
+
+        // jika ada ukuran tablet / hp pastikan grid nyaman
+        window.addEventListener("resize", () => {
+          if (window.innerWidth > 768) {
+            const navLinks = document.getElementById("navLinks");
+            if (navLinks && navLinks.classList.contains("active")) {
+              navLinks.classList.remove("active");
+              const icon = document.querySelector("#hamburger i");
+              if (icon) {
+                icon.classList.remove("fa-times");
+                icon.classList.add("fa-bars");
+              }
+            }
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
